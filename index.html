@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Victor Bulk | Sneaker Resell Studio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Victor Bulk — 高端潮流球鞋转售与采购服务，提供全球热门限量款球鞋的一站式解决方案。">
+  <style>
+    :root {
+      --bg-main: #050507;
+      --bg-alt: #111218;
+      --bg-card: #151720;
+      --text-main: #f5f5f7;
+      --text-muted: #9b9eaa;
+      --accent: #d9b673;       /* 香槟金 */
+      --accent-soft: #b29a6a;  /* 冷灰金 */
+      --border-subtle: #2a2c38;
+      --error: #ff5c5c;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+      --shadow-soft: 0 22px 45px rgba(0, 0, 0, 0.55);
+      --shadow-subtle: 0 12px 30px rgba(0, 0, 0, 0.35);
+      --transition-fast: 180ms ease-out;
+      --transition-med: 220ms ease-out;
+      --nav-height: 70px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Helvetica Neue", Arial, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* Layout */
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Nav */
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(
+        to bottom,
+        rgba(5, 5, 7, 0.92),
+        rgba(5, 5, 7, 0.85),
+        rgba(5, 5, 7, 0.75),
+        transparent
+      );
+      border-bottom: 1px solid rgba(42, 44, 56, 0.7);
+    }
+
+    .nav-inner {
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-main {
+      font-size: 1.4rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .brand-sub {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding: 4px 0;
+      color: var(--text-muted);
+      transition: color var(--transition-fast);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-soft));
+      transition: width var(--transition-fast);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(217, 182, 115, 0.65);
+      background: radial-gradient(circle at top left,
+        rgba(217, 182, 115, 0.14),
+        rgba(5, 5, 7, 0.95)
+      );
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      transition: transform var(--transition-fast),
+        box-shadow var(--transition-fast),
+        background var(--transition-fast),
+        border-color var(--transition-fast);
+      box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+    }
+
+    .nav-cta-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(217, 182, 115, 0.7);
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-soft);
+      background: radial-gradient(circle at top left,
+        rgba(217, 182, 115, 0.2),
+        rgba(5, 5, 7, 1)
+      );
+      border-color: rgba(217, 182, 115, 0.9);
+    }
+
+    /* Mobile nav toggle */
+
+    .nav-toggle {
+      display: none;
+      width: 30px;
+      height: 22px;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .nav-toggle span {
+      display: block;
+      height: 2px;
+      border-radius: 999px;
+      background: #e5e5ea;
+      transform-origin: center;
+      transition: transform var(--transition-fast),
+        opacity var(--transition-fast),
+        background var(--transition-fast);
+    }
+
+    .nav-toggle.is-open span:nth-child(1) {
+      transform: translateY(10px) rotate(45deg);
+    }
+
+    .nav-toggle.is-open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .nav-toggle.is-open span:nth-child(3) {
+      transform: translateY(-10px) rotate(-45deg);
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        position: fixed;
+        inset: var(--nav-height) 16px auto 16px;
+        padding: 14px 16px 16px;
+        flex-direction: column;
+        align-items: flex-start;
+        border-radius: 16px;
+        border: 1px solid rgba(42, 44, 56, 0.9);
+        background: radial-gradient(circle at top left,
+          rgba(217, 182, 115, 0.08),
+          rgba(5, 5, 7, 0.98)
+        );
+        box-shadow: var(--shadow-soft);
+        transform: translateY(-16px);
+        opacity: 0;
+        pointer-events: none;
+        gap: 16px;
+      }
+
+      .nav-links.is-open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .nav-cta {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .nav-toggle {
+        display: flex;
+      }
+    }
+
+    /* Hero */
+
+    .hero {
+      padding: 42px 0 60px;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 32px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 3px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(153, 155, 170, 0.4);
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+    }
+
+    .hero-title {
+      font-size: clamp(2.3rem, 4vw, 3rem);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+
+    .hero-title span {
+      display: inline-block;
+      border-bottom: 1px solid rgba(217, 182, 115, 0.5);
+      padding-bottom: 4px;
+      margin-bottom: 2px;
+    }
+
+    .hero-subtitle {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      max-width: 32rem;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 26px;
+    }
+
+    .btn-primary {
+      padding: 11px 24px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+      border: none;
+      color: #050507;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      box-shadow: var(--shadow-soft);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform var(--transition-med),
+        box-shadow var(--transition-med),
+        filter var(--transition-med);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.7);
+    }
+
+    .btn-ghost {
+      padding: 11px 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(153, 155, 170, 0.6);
+      font-size: 0.86rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      background: rgba(5, 5, 7, 0.8);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background var(--transition-fast),
+        border-color var(--transition-fast),
+        color var(--transition-fast),
+        transform var(--transition-fast);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(17, 18, 24, 0.96);
+      border-color: rgba(217, 182, 115, 0.7);
+      color: var(--text-main);
+      transform: translateY(-1px);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+    }
+
+    .hero-meta strong {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .hero-card {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      background: radial-gradient(circle at top left,
+          rgba(217, 182, 115, 0.1),
+          rgba(21, 23, 32, 1)
+        );
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hero-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+    }
+
+    .hero-card-tag {
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(153, 155, 170, 0.6);
+    }
+
+    .hero-card-grid {
+      display: grid;
+      grid-template-columns: 3fr 2.1fr;
+      gap: 14px;
+    }
+
+    .hero-card-main {
+      border-radius: var(--radius-md);
+      background: radial-gradient(circle at top left,
+        rgba(217, 182, 115, 0.16),
+        rgba(10, 10, 14, 1)
+      );
+      border: 1px solid rgba(217, 182, 115, 0.38);
+      padding: 18px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 150px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card-main::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at right, rgba(0,0,0,0.4), transparent 55%),
+        linear-gradient(to bottom, rgba(0,0,0,0.18), transparent 40%);
+      mix-blend-mode: soft-light;
+      pointer-events: none;
+    }
+
+    .hero-card-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 8px;
+    }
+
+    .hero-card-logo {
+      font-size: 1.05rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .hero-card-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      max-width: 16rem;
+    }
+
+    .hero-card-stat-row {
+      display: flex;
+      gap: 18px;
+      margin-top: 12px;
+      font-size: 0.78rem;
+    }
+
+    .hero-card-stat {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .hero-card-stat strong {
+      font-size: 1.1rem;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-card-footnote {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    .hero-mini-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .hero-mini-item {
+      border-radius: 12px;
+      border: 1px solid rgba(42, 44, 56, 0.8);
+      background: rgba(5, 5, 7, 0.98);
+      padding: 9px 10px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .hero-mini-title {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .hero-mini-title span:first-child {
+      font-size: 0.76rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(217, 182, 115, 0.95);
+    }
+
+    .hero-mini-title span:last-child {
+      font-size: 0.86rem;
+    }
+
+    .hero-mini-chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(11, 157, 96, 0.1);
+      border: 1px solid rgba(79, 209, 133, 0.7);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #4fd185;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        padding-top: 30px;
+      }
+
+      .hero-inner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-card {
+        order: -1;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .btn-primary,
+      .btn-ghost {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .brand-main {
+        font-size: 1.1rem;
+      }
+
+      .hero-meta {
+        gap: 12px;
+      }
+    }
+
+    /* Sections */
+
+    section {
+      padding: 40px 0;
+    }
+
+    section + section {
+      border-top: 1px solid rgba(42, 44, 56, 0.8);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .section-title {
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--text-muted);
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      max-width: 26rem;
+    }
+
+    @media (max-width: 700px) {
+      .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    /* Products */
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .card {
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: radial-gradient(circle at top left,
+        rgba(217, 182, 115, 0.06),
+        rgba(17, 18, 24, 1)
+      );
+      padding: 14px 14px 12px;
+      box-shadow: var(--shadow-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform var(--transition-med),
+        box-shadow var(--transition-med),
+        border-color var(--transition-med),
+        background var(--transition-med);
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-soft);
+      border-color: rgba(217, 182, 115, 0.6);
+      background: radial-gradient(circle at top left,
+        rgba(217, 182, 115, 0.14),
+        rgba(17, 18, 24, 1)
+      );
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(153, 155, 170, 0.7);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+    }
+
+    .tag-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+    }
+
+    .card-title {
+      font-size: 0.9rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .card-meta strong {
+      color: var(--accent);
+      font-weight: 500;
+      font-size: 0.86rem;
+    }
+
+    .card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      margin-top: 4px;
+      color: var(--text-muted);
+    }
+
+    /* About / badges */
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(42, 44, 56, 0.9);
+      background: rgba(5, 5, 7, 0.95);
+    }
+
+    /* Testimonials */
+
+    .quote {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .quote strong {
+      color: var(--text-main);
+    }
+
+    .quote-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Contact */
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 22px;
+    }
+
+    @media (max-width: 800px) {
+      .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .contact-note {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.85rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid rgba(42, 44, 56, 0.9);
+      background: rgba(5, 5, 7, 0.95);
+      padding: 9px 11px;
+      color: var(--text-main);
+      font: inherit;
+      outline: none;
+      transition: border-color var(--transition-fast),
+        box-shadow var(--transition-fast),
+        background var(--transition-fast);
+      resize: vertical;
+      min-height: 40px;
+    }
+
+    textarea {
+      min-height: 90px;
+      line-height: 1.5;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: rgba(155, 158, 170, 0.7);
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: rgba(217, 182, 115, 0.9);
+      box-shadow: 0 0 0 1px rgba(217, 182, 115, 0.45);
+      background: rgba(10, 10, 14, 1);
+    }
+
+    .form-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .form-row {
+        flex-direction: column;
+      }
+    }
+
+    .form-footnote {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .error-text {
+      font-size: 0.75rem;
+      color: var(--error);
+      display: none;
+    }
+
+    .error .error-text {
+      display: block;
+    }
+
+    .error input,
+    .error textarea {
+      border-color: rgba(255, 92, 92, 0.8);
+    }
+
+    /* Footer */
+
+    .footer {
+      border-top: 1px solid rgba(42, 44, 56, 0.8);
+      padding: 18px 0 20px;
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 14px;
+    }
+
+    .footer-links a {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.76rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- NAV -->
+    <header class="nav">
+      <div class="container nav-inner">
+        <div class="brand">
+          <div class="brand-main">VICTOR BULK</div>
+          <div class="brand-sub">SNEAKER RESALE STUDIO</div>
+        </div>
+        <nav class="nav-links" id="navLinks">
+          <a href="#products">热销款式</a>
+          <a href="#about">关于品牌</a>
+          <a href="#clients">客户口碑</a>
+          <a href="#contact">私聊补货</a>
+          <a href="#contact" class="nav-cta">
+            <span class="nav-cta-dot"></span>
+            预约一对一补货
+          </a>
+        </nav>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero" id="top">
+        <div class="container hero-inner">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-dot"></span>
+              <span>Curated Heat Only</span>
+            </div>
+            <h1 class="hero-title">
+              <span>CURATED SNEAKER</span><br />
+              <span>RESALE BY VICTOR BULK</span>
+            </h1>
+            <p class="hero-subtitle">
+              Victor Bulk 专注高端潮流球鞋转售，只做<strong>真品</strong>与<strong>热门尺码</strong>。
+              从全球渠道帮你拿到难抢款，支持一对一补货服务与小批量团购。
+            </p>
+            <div class="hero-actions">
+              <button class="btn-primary" data-scroll="#contact">
+                立即私信补货
+                <span>↗</span>
+              </button>
+              <button class="btn-ghost" data-scroll="#products">
+                查看热卖清单
+              </button>
+            </div>
+            <div class="hero-meta">
+              <span><strong>48H</strong> 内回复报价</span>
+              <span><strong>100%</strong> 支持验货</span>
+              <span>覆盖 <strong>UK / EU / ASIA</strong></span>
+            </div>
+          </div>
+
+          <aside class="hero-card" aria-label="Victor Bulk highlight card">
+            <div class="hero-card-header">
+              <span>Current Drop Radar</span>
+              <span class="hero-card-tag">Top heat · 7 days</span>
+            </div>
+            <div class="hero-card-grid">
+              <div class="hero-card-main">
+                <div>
+                  <div class="hero-card-label">Victor Bulk · Resell Studio</div>
+                  <div class="hero-card-logo">VICTOR BULK</div>
+                  <p class="hero-card-desc">
+                    预订你的下一双限量款。填写尺码与预算，剩下交给我们。
+                    支持 INS / 微信 / WhatsApp 沟通。
+                  </p>
+                </div>
+                <div class="hero-card-stat-row">
+                  <div class="hero-card-stat">
+                    <span>本周成交</span>
+                    <strong>27 PAIRS</strong>
+                  </div>
+                  <div class="hero-card-stat">
+                    <span>回头客</span>
+                    <strong>72%</strong>
+                  </div>
+                </div>
+              </div>
+              <div class="hero-mini-list">
+                <div class="hero-mini-item">
+                  <div class="hero-mini-title">
+                    <span>LIVE · 24H</span>
+                    <span>Travis Scott Jordan 1</span>
+                  </div>
+                  <span class="hero-mini-chip">limited slots</span>
+                </div>
+                <div class="hero-mini-item">
+                  <div class="hero-mini-title">
+                    <span>EU / UK</span>
+                    <span>本地现货验鞋点对接</span>
+                  </div>
+                  <span>support legit check</span>
+                </div>
+              </div>
+            </div>
+            <p class="hero-card-footnote">
+              * 页面为展示 DEMO，可按你真实货源、渠道和服务内容改文案 / 数据。
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- PRODUCTS -->
+      <section id="products">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">Featured Heat · 本周热门</h2>
+            <p class="section-subtitle">
+              下面是示例数据，你可以替换成自己的货盘：只展示你真正擅长的款式和尺码段，
+              让买家一眼知道你的风格。
+            </p>
+          </div>
+          <div class="grid">
+            <article class="card">
+              <div class="tag">
+                <span class="tag-dot"></span>
+                <span>New · DS</span>
+              </div>
+              <h3 class="card-title">Nike SB Dunk Low &ldquo;Panda&rdquo;</h3>
+              <div class="card-meta">
+                <span>UK 6–9 · EU 39–43</span>
+                <span>From <strong>£XXX</strong></span>
+              </div>
+              <div class="card-foot">
+                <span>支持平台 / 线下验真</span>
+                <span>库存：3 双</span>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="tag">
+                <span class="tag-dot"></span>
+                <span>Hold · preorder</span>
+              </div>
+              <h3 class="card-title">Adidas Samba OG &ldquo;White / Black&rdquo;</h3>
+              <div class="card-meta">
+                <span>UK 5–10.5</span>
+                <span>From <strong>£XXX</strong></span>
+              </div>
+              <div class="card-foot">
+                <span>下单后 7–14 天到货（UK / EU）</span>
+                <span>团购可谈价</span>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="tag">
+                <span class="tag-dot"></span>
+                <span>Rare size</span>
+              </div>
+              <h3 class="card-title">Jordan 4 Retro &ldquo;Military Black&rdquo;</h3>
+              <div class="card-meta">
+                <span>UK 7.5 / 8.5 / 9</span>
+                <span>From <strong>£XXX</strong></span>
+              </div>
+              <div class="card-foot">
+                <span>支持提前锁价，具体私聊</span>
+                <span>补货周期：10–20 天</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">About Victor Bulk · 品牌介绍</h2>
+            <p class="section-subtitle">
+              这里可以写你的故事：从什么时候开始玩鞋、现在稳定的货源渠道、
+              接单城市和主要客群等。保持真实、有辨识度，就会更好记。
+            </p>
+          </div>
+
+          <div class="grid">
+            <div class="card">
+              <h3 class="card-title">Focused on authenticity</h3>
+              <p class="quote">
+                全部鞋款<strong>只接真品</strong>，支持平台验真，
+                也可对接你熟悉的线下验鞋师。你可以写清楚验货流程，让人更放心。
+              </p>
+              <div class="pill-row">
+                <span class="pill">支持平台鉴定截图</span>
+                <span class="pill">本地线下验货</span>
+                <span class="pill">失败包退</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 class="card-title">Made for long-term clients</h3>
+              <p class="quote">
+                不追求一锤子买卖，更希望维护老客。你可以写会员折扣、提前锁价、
+                帮客人找特定款式的服务。
+              </p>
+              <div class="pill-row">
+                <span class="pill">老客折扣 / 锁价</span>
+                <span class="pill">帮找绝版 / 稀有尺码</span>
+                <span class="pill">定制补货清单</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 class="card-title">Operating zones</h3>
+              <p class="quote">
+                根据你的实际地区改：比如目前主打 <strong>UK / EU</strong>，
+                同时支持国内代收转运，写清楚大致物流时效。
+              </p>
+              <div class="pill-row">
+                <span class="pill">UK / London 面交可选（示例）</span>
+                <span class="pill">EU / Domestic shipping</span>
+                <span class="pill">CN 转运 / 代收</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CLIENTS / TESTIMONIALS -->
+      <section id="clients">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">Client Voices · 客户评价</h2>
+            <p class="section-subtitle">
+              这里可以放你真实客人的反馈截图整理成文字，或者简单写几条典型评价，
+              增加信任感。
+            </p>
+          </div>
+
+          <div class="grid">
+            <article class="card">
+              <p class="quote">
+                &ldquo;<strong>第三次找 Victor 买鞋了</strong>，这次的 Jordan 到货比预计还快，
+                包裹包装也很好，下次还会回购。&rdquo;
+              </p>
+              <p class="quote-meta">— @username · London</p>
+            </article>
+
+            <article class="card">
+              <p class="quote">
+                &ldquo;原价抢不到的联名款，在这边帮忙补到而且价格还算合理，
+                中间物流信息都有跟进，<strong>沟通体验很好</strong>。&rdquo;
+              </p>
+              <p class="quote-meta">— @username · Shanghai</p>
+            </article>
+
+            <article class="card">
+              <p class="quote">
+                &ldquo;对尺码和穿着感给了很多建议，最后选的那双上脚效果超出预期，
+                <strong>是真的懂鞋的玩家</strong>。&rdquo;
+              </p>
+              <p class="quote-meta">— @username · Berlin</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">Contact · 一对一补货</h2>
+            <p class="section-subtitle">
+              可以选择直接留联系方式，也可以只留一个「立即私信」按钮跳转到你的
+              INS / 小红书 / 微信二维码页面。
+            </p>
+          </div>
+
+          <div class="contact-grid">
+            <div>
+              <p class="contact-note">
+                建议表单只收集你真正需要的信息，例如：尺码、预算区间、想要的款式链接，
+                这样对话会更高效。
+              </p>
+
+              <form class="form" id="contactForm" novalidate>
+                <div class="form-row">
+                  <div class="field" data-field="name">
+                    <label for="name">Name / 昵称</label>
+                    <input
+                      id="name"
+                      name="name"
+                      type="text"
+                      placeholder="例如：Victor / 小王"
+                      required
+                    />
+                    <p class="error-text">请留下一个称呼方便联系。</p>
+                  </div>
+                  <div class="field" data-field="contact">
+                    <label for="contactField">Contact</label>
+                    <input
+                      id="contactField"
+                      name="contact"
+                      type="text"
+                      placeholder="INS / 微信 / Email 任意一种"
+                      required
+                    />
+                    <p class="error-text">至少填写一种联系方式（INS / 微信 / 邮箱）。</p>
+                  </div>
+                </div>
+
+                <div class="field" data-field="size">
+                  <label for="size">Size / 尺码</label>
+                  <input
+                    id="size"
+                    name="size"
+                    type="text"
+                    placeholder="UK / EU / US 任意标注，例：UK 8 / EU 42"
+                    required
+                  />
+                  <p class="error-text">请填写大致尺码。</p>
+                </div>
+
+                <div class="field" data-field="message">
+                  <label for="message">What you want</label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    placeholder="例如：想要 Travis Scott 联名，偏向深色系；预算 £300–£450；可以接受 2 周左右补货周期。"
+                    required
+                  ></textarea>
+                  <p class="error-text">简单写一下你想要的款式 / 预算。</p>
+                </div>
+
+                <button type="submit" class="btn-primary">
+                  提交意向（示例，不会真的发出）
+                  <span>↗</span>
+                </button>
+                <p class="form-footnote">
+                  本 DEMO 表单目前只是前端效果。如果你要上线真实收集表单，
+                  需要再接后端或第三方收集工具（比如表单服务、Notion、Google 表单等）。
+                </p>
+              </form>
+            </div>
+
+            <aside>
+              <div class="card">
+                <h3 class="card-title">Direct links · 直接私信</h3>
+                <p class="quote">
+                  这里可以放：INS、微信、WhatsApp 链接或二维码说明。
+                  按你主力渠道来，一般只放 1–2 个，会更干净。
+                </p>
+                <div class="pill-row">
+                  <span class="pill">Instagram: @victor.bulk（示例）</span>
+                  <span class="pill">WeChat: your-wechat-id</span>
+                  <span class="pill">业务时间：17:00 – 01:00 (UK)</span>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span>© <span id="year"></span> Victor Bulk Studio. All rights reserved.</span>
+        <div class="footer-links">
+          <a href="#top">Back to top</a>
+          <a href="#contact">Book a restock</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // 动态年份
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // 平滑滚动按钮
+    document.querySelectorAll("[data-scroll]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var target = this.getAttribute("data-scroll");
+        var el = document.querySelector(target);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    });
+
+    // 移动端导航
+    var navToggle = document.getElementById("navToggle");
+    var navLinks = document.getElementById("navLinks");
+
+    navToggle.addEventListener("click", function () {
+      navToggle.classList.toggle("is-open");
+      navLinks.classList.toggle("is-open");
+    });
+
+    navLinks.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        if (window.innerWidth <= 768) {
+          navToggle.classList.remove("is-open");
+          navLinks.classList.remove("is-open");
+        }
+      });
+    });
+
+    // 简单前端校验（示例）
+    var form = document.getElementById("contactForm");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var hasError = false;
+
+      ["name", "contact", "size", "message"].forEach(function (fieldName) {
+        var wrapper = form.querySelector('[data-field="' + fieldName + '"]');
+        var input = wrapper.querySelector("input, textarea");
+        if (!input.value.trim()) {
+          wrapper.classList.add("error");
+          hasError = true;
+        } else {
+          wrapper.classList.remove("error");
+        }
+      });
+
+      if (!hasError) {
+        alert("当前为演示站点：表单信息不会被真实发送。\n你上线正式站点时可以接后端或第三方表单服务。");
+        form.reset();
+      }
+    });
+  </script>
+</body>
+</html>
